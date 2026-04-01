@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Zadanie 18: Biblioteka jQuery</title>
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <style>
+        body {
+            background: #f0f2f5;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #444;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        h1 { color: #2c3e50; margin-bottom: 10px; }
+        .subtitle { color: #7f8c8d; margin-bottom: 30px; }
+
+        .card {
+            background: white;
+            width: 100%;
+            max-width: 600px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 5px solid #3498db;
+        }
+
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #2980b9;
+            transform: translateY(-1px);
+        }
+
+        .opisy {
+            margin-top: 15px;
+            padding: 10px;
+            background: #f9f9f9;
+            border-radius: 5px;
+            font-size: 0.9em;
+            border: 1px dashed #ccc;
+        }
+
+        #test-box {
+            width: 60px;
+            height: 60px;
+            background: #e74c3c;
+            margin: 15px 0;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        #panel-slide {
+            display: none;
+            background: #ecf0f1;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 8px;
+            border: 1px solid #bdc3c7;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Biblioteka jQuery</h1>
+    <p class="subtitle">Zadanie 18 - Wykonane przez: Antoniego Gawryjołka Kl. 2P</p>
+
+    <div class="card">
+        <h3>1. Przełączanie widoczności (Toggle)</h3>
+        <p id="t1">Ten tekst pojawia się i znika po kliknięciu.</p>
+        <button id="b1">Kliknij mnie</button>
+        <div class="opisy">
+            <strong>Opis:</strong> Metoda <code>toggle()</code> dynamicznie zmienia stan elementu z ukrytego na widoczny i odwrotnie.
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>2. Efekty przenikania (Fade)</h3>
+        <p id="t2" style="font-weight: bold; color: #e67e22;">Płynne znikanie tekstu!</p>
+        <button id="b2">Uruchom Fade</button>
+        <div class="opisy">
+            <strong>Opis:</strong> Użyłem <code>fadeOut()</code> oraz <code>fadeIn()</code>, aby uzyskać efekt łagodnego przejścia przezroczystości.
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>3. Wysuwanie panelu (Slide)</h3>
+        <button id="b3">Otwórz / Zamknij panel</button>
+        <div id="panel-slide">
+            To jest przykładowy panel informacyjny wysunięty przy pomocy jQuery!
+        </div>
+        <div class="opisy">
+            <strong>Opis:</strong> Metoda <code>slideToggle()</code> tworzy animację zwijania i rozwijania elementu (efekt rolety).
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>4. Zaawansowana animacja (Animate)</h3>
+        <button id="b4">Przesuń i powiększ</button>
+        <div id="test-box"></div>
+        <div class="opisy">
+            <strong>Opis:</strong> Metoda <code>animate()</code> pozwala na płynną zmianę wielu parametrów CSS jednocześnie (pozycja, rozmiar).
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>5. Manipulacja stylem i treścią</h3>
+        <p id="t5">Tekst przed zmianą.</p>
+        <button id="b5">Zmień styl i treść</button>
+        <div class="opisy">
+            <strong>Opis:</strong> Wykorzystałem <code>text()</code> do zmiany napisu oraz <code>css()</code> do zmiany tła i koloru czcionki elementu.
+        </div>
+    </div>
+
+    <script>
+    $(document).ready(function(){
+
+        // 1. Toggle
+        $("#b1").click(function(){
+            $("#t1").toggle(400);
+        });
+
+        // 2. Fade
+        $("#b2").click(function(){
+            $("#t2").fadeOut(600).fadeIn(600);
+        });
+
+        // 3. Slide
+        $("#b3").click(function(){
+            $("#panel-slide").slideToggle("slow");
+        });
+
+        // 4. Animate
+        $("#b4").click(function(){
+            $("#test-box").animate({
+                left: '+=150px',
+                width: '100px',
+                opacity: 0.5
+            }, 800).animate({
+                left: '0px',
+                width: '60px',
+                opacity: 1
+            }, 800);
+        });
+
+        // 5. CSS i Text
+        $("#b5").click(function(){
+            $("#t5").text("Treść zmieniona przez jQuery!")
+                   .css({
+                       "color": "white",
+                       "background": "#27ae60",
+                       "padding": "5px"
+                   });
+        });
+
+    });
+    </script>
+
+</body>
+</html>
